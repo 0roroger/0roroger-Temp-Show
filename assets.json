@@ -5,6 +5,28 @@
     {
       "id": "keycap-oro",
       "title": "Keycap 0roroger MK I [Limited!!]",
+      "titleParts": [
+        {
+          "text": "Keycap ",
+          "color": "#ffffff"
+        },
+        {
+          "text": "0",
+          "color": "#ff3b3b"
+        },
+        {
+          "text": "roroger ",
+          "color": "#ffffff"
+        },
+        {
+          "text": "MK I ",
+          "color": "#ffd23f"
+        },
+        {
+          "text": "[Limited!!]",
+          "color": "#ff3b3b"
+        }
+      ],
       "label": "Keycap ORO",
       "file": "assets/keycap-oro.png",
       "thumb": "assets/keycap-oro.thumb.jpg",

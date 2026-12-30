@@ -44,6 +44,19 @@
     phone.style.setProperty("--h", Math.round(h) + "px");
   }
 
+  // ข้อความ Island · แยกสีได้ด้วย titleParts: [{ text, color }] (ไม่มี = title สีขาวตามเดิม)
+  function setTitle(a) {
+    const el = $("title");
+    el.textContent = "";
+    if (!Array.isArray(a.titleParts) || !a.titleParts.length) { el.textContent = a.title || a.label || a.id; return; }
+    for (const p of a.titleParts) {
+      const s = document.createElement("span");
+      s.textContent = p.text || "";
+      if (p.color) s.style.color = p.color;
+      el.appendChild(s);
+    }
+  }
+
   function makeMedia(a) {
     let el;
     if (a.type === "video") {
@@ -94,7 +107,7 @@
     if (media) media.remove();
     media = makeMedia(a); play(media);
     cur = a; showing = true;
-    $("title").textContent = a.title || a.label || a.id;
+    setTitle(a);
     size(a);
     dim.classList.add("on");
     run(phone, [
@@ -125,7 +138,7 @@
         .onfinish = () => { if (old.pause) old.pause(); old.remove(); };
     }
     media.animate([{ opacity: 0, transform: "scale(1.12)", filter: "blur(8px)" }, { opacity: 1, transform: "scale(1)", filter: "blur(0)" }], { duration: 620, delay: 140, easing: "cubic-bezier(.25,.8,.35,1)", fill: "backwards" });
-    $("title").textContent = a.title || a.label || a.id;
+    setTitle(a);
     later(700, () => phone.classList.remove("morph"));
     startClock(a, media, 260);
   }
