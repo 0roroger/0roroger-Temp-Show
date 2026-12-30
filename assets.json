@@ -12,6 +12,17 @@
       "width": 495,
       "height": 880,
       "seconds": 10
+    },
+    {
+      "id": "qr-namecheck",
+      "title": "[📱] สแกน QR Code เพื่อดูคะแนน",
+      "label": "QR | Namecheck",
+      "file": "assets/qr-namecheck.jpg",
+      "thumb": "assets/qr-namecheck.thumb.jpg",
+      "type": "image",
+      "width": 1080,
+      "height": 1350,
+      "seconds": 10
     }
   ]
 }
