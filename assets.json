@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "note": "รายการ Asset ของ Temporary Show · เพิ่มไฟล์ใน assets/ แล้วเพิ่มรายการที่นี่ (Claude ทำให้) · ปุ่มบน Stream Deck เรียงตามลำดับนี้",
+  "assets": [
+    {
+      "id": "keycap-oro",
+      "title": "Keycap ORO 🥸 รางวัลเดือนนี้",
+      "label": "Keycap ORO",
+      "file": "assets/keycap-oro.png",
+      "thumb": "assets/keycap-oro.thumb.jpg",
+      "type": "image",
+      "width": 495,
+      "height": 880,
+      "seconds": 10
+    }
+  ]
+}

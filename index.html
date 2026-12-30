@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>0roroger | Temporary Show</title>
+<!--
+  Widget OBS: โชว์รูป/คลิปชั่วคราวในกรอบโทรศัพท์ (ธีมเดียวกับ ChatBox)
+  Browser Source 1920×1080 · พื้นโปร่งใส · Stream Deck สั่งผ่าน OBS (obs-browser emit_event ชื่อ 0roroger-temp-show)
+  ทดลองในเบราว์เซอร์: เปิด ?demo=1
+-->
+<style>
+@font-face{font-family:Mitr;src:url(Mitr-Regular.ttf) format("truetype");font-weight:400}
+@font-face{font-family:Mitr;src:url(Mitr-SemiBold.ttf) format("truetype");font-weight:600}
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:Mitr,sans-serif}
+.demo body,.demo{background:radial-gradient(ellipse at 30% 20%,#5b3a24 0,#2d1b10 45%,#140c07 100%)}
+.dim{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.4),rgba(0,0,0,.62));opacity:0;transition:opacity .5s ease}
+.dim.on{opacity:1}
+.nodim .dim{display:none}
+.phone{position:absolute;left:50%;top:50%;--w:430px;--h:764px;width:calc(var(--w) + 32px);height:calc(var(--h) + 32px);margin-left:calc((var(--w) + 32px)/-2);margin-top:calc((var(--h) + 32px)/-2);
+  border:16px solid #0d0d12;border-radius:62px;background:#000;
+  box-shadow:0 0 0 3px #4a4a5c,0 0 0 9px #ffd23f,0 0 0 12px #000,0 30px 70px rgba(0,0,0,.65);
+  opacity:0;will-change:transform,opacity}
+.phone.morph{transition:width .62s cubic-bezier(.3,1.25,.4,1),height .62s cubic-bezier(.3,1.25,.4,1),margin .62s cubic-bezier(.3,1.25,.4,1)}
+.screen{position:absolute;inset:0;border-radius:46px;overflow:hidden;background:#111}
+.screen img,.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.glare{position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.22) 48%,rgba(255,255,255,.05) 54%,transparent 60%);transform:translateX(-80%);pointer-events:none;z-index:2}
+.homebar{position:absolute;left:50%;bottom:12px;width:36%;height:6px;margin-left:-18%;border-radius:3px;background:rgba(255,255,255,.75);box-shadow:0 0 0 2px rgba(0,0,0,.35);z-index:3}
+.sbar{position:absolute;left:28px;right:28px;top:20px;display:flex;justify-content:space-between;font-size:15px;color:#fff;font-weight:600;text-shadow:0 1px 3px #000;pointer-events:none;z-index:3}
+.sbar .live{color:#ff3b3b}
+.island{position:absolute;left:50%;top:14px;height:36px;width:120px;transform:translateX(-50%);border-radius:22px;background:#000;display:flex;align-items:center;gap:12px;padding:0 14px;overflow:hidden;color:#fff;white-space:nowrap;z-index:4;
+  transition:width .55s cubic-bezier(.2,1.2,.3,1),height .55s cubic-bezier(.2,1.2,.3,1),border-radius .55s ease,top .55s ease;box-shadow:0 0 0 2px rgba(255,255,255,.06)}
+.island .dot{width:10px;height:10px;border-radius:50%;background:#ff3b3b;flex:none;box-shadow:0 0 10px #ff3b3b}
+.island .txt{display:flex;flex-direction:column;line-height:1.25;max-width:0;overflow:hidden;opacity:0;transform:translateY(6px);transition:opacity .25s ease,transform .35s ease,max-width .45s ease}
+.island .t1{font-size:13px;color:#ffd23f;font-weight:600;letter-spacing:.04em}
+.island .t2{font-size:19px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.island .ring{margin-left:auto;width:22px;height:22px;flex:none;transition:width .4s,height .4s}
+.island.big{width:min(420px,calc(var(--w) - 20px));height:68px;border-radius:34px;top:12px}
+.island.big .txt{max-width:330px;opacity:1;transform:none;transition-delay:.18s}
+.island.big .ring{width:30px;height:30px}
+.ring circle{fill:none;stroke-width:4}
+.ring .bg{stroke:#333}.ring .fg{stroke:#ffd23f;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+#demo{position:absolute;left:20px;bottom:20px;display:none;gap:10px;flex-wrap:wrap;z-index:9}
+.demo #demo{display:flex}
+#demo button{font:600 18px Mitr,sans-serif;border:3px solid #000;border-radius:14px;padding:10px 16px;background:#ececee;cursor:pointer;box-shadow:0 4px 0 #000}
+</style>
+</head>
+<body>
+<div class="dim" id="dim"></div>
+<div class="phone" id="phone">
+  <div class="screen" id="screen">
+    <div class="glare" id="glare"></div>
+    <div class="sbar"><span class="live">● LIVE</span><span>0roroger</span></div>
+    <div class="homebar"></div>
+  </div>
+  <div class="island" id="island">
+    <span class="dot"></span>
+    <span class="txt"><span class="t1">กำลังโชว์</span><span class="t2" id="title"></span></span>
+    <svg class="ring" viewBox="0 0 30 30"><circle class="bg" cx="15" cy="15" r="12"/><circle class="fg" id="ring" cx="15" cy="15" r="12" stroke-dasharray="75.4" stroke-dashoffset="0"/></svg>
+  </div>
+</div>
+<div id="demo"></div>
+<script src="widget.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+# นำ Widget ขึ้น GitHub Pages อัตโนมัติทุกครั้งที่แก้ใน main (เพิ่มรูป/คลิป + assets.json)
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: ตรวจ assets.json (กันพิมพ์ผิดจน Widget พัง)
+        run: |
+          node -e "
+            const fs=require('fs');
+            const j=JSON.parse(fs.readFileSync('assets.json','utf8'));
+            if(!Array.isArray(j.assets)) throw new Error('assets.json: ไม่พบ assets');
+            const ids=new Set(); let bad=0;
+            for (const a of j.assets) {
+              const miss=['id','title','file','type','width','height'].filter(k=>a[k]===undefined||a[k]==='');
+              if (miss.length) { console.error('::error::'+(a.id||'?')+': ขาด '+miss.join(', ')); bad++; }
+              if (ids.has(a.id)) { console.error('::error::id ซ้ำ: '+a.id); bad++; } ids.add(a.id);
+              if (!['image','video'].includes(a.type)) { console.error('::error::'+a.id+': type ต้องเป็น image หรือ video'); bad++; }
+              for (const f of [a.file, a.thumb].filter(Boolean)) if (!fs.existsSync(f)) { console.error('::error::ไม่พบไฟล์ '+f); bad++; }
+            }
+            if (bad) process.exit(1);
+            console.log('assets.json ผ่าน: '+j.assets.length+' รายการ');
+          "
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
